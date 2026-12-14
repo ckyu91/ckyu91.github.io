@@ -224,6 +224,9 @@ redirect_from:
           after forming an initial judgment, how they evaluate evidence that
           conflicts with it, and when they revise their beliefs.
         </p>
+        <a href="{{ '/files/research-demo/index.html' | relative_url }}">
+          Try the research demo (in Mandarin)
+        </a>
       </article>
     </div>
   </section>
