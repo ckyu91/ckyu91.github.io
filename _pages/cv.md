@@ -8,7 +8,7 @@ redirect_from:
 ---
 
 
-<a href="/files/CV.pdf" class="btn" download>Download CV (PDF)</a>
+<a href="/files/CV.pdf" class="btn" style="background-color: #334155; color: #fff;" download>Download CV (PDF)</a>
 
 
 Education
@@ -48,7 +48,7 @@ Skills
   
 Accomplishments & Awards
 ======
-* Outstanding Paper Presentation Award, International Conference on Forensic Psychology, Taiwan Forensic and Criminological Psychology Association (2026), for the oral presentation on distributional differences in sentencing under anchoring contexts
-* NSTC Graduate Student Travel Grant (National Science and Technology Council, Taiwan), for attending the 2026 Psychonomic Society Annual Meeting, San Diego, CA (2026)
+* **Outstanding Paper Presentation Award**, International Conference on Forensic Psychology, Taiwan Forensic and Criminological Psychology Association (2026), for the oral presentation on distributional differences in sentencing under anchoring contexts
+* **NSTC Graduate Student Travel Grant** (National Science and Technology Council, Taiwan), for attending the 2026 Psychonomic Society Annual Meeting, San Diego, CA (2026)
 
 
