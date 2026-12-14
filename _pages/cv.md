@@ -10,6 +10,7 @@ redirect_from:
 
 [[Download Full CV][(https://drive.google.com/file/d/153iHsc8KEoEERH2ksqkiExmtTn4-20qY/view?usp=sharing)]
 
+
 Education
 ======
 * M.S. in Educational Psychology and Counseling, National Tsing Hua University, 2025-present
