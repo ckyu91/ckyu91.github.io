@@ -44,25 +44,10 @@ Skills
 * Data analysis : R, SPSS, JASP
 * Research methods : behavioral, fMRI(data collection and preprocessing), EEG(coursework and hands-on recording)
 * Language: English (TOEIC 860)
-
-Conference Presentations 
-======
-* Chen, K.-Y., & Chao, H.-F. (2026, November). The effects of ambiguity and anchoring on judicial sentencing. Poster session presented at the 67th Annual Meeting of the Psychonomic Society, San Diego, CA, United States.
-* Chen, K.-Y., & Chao, H.-F. (2026, November). Distributional differences in sentencing under anchoring contexts: From individual judgments to collective simulations (in Mandarin). Oral presentation at the International Conference on Forensic Psychology, Taiwan Forensic and Criminological Psychology Association, Chiayi, Taiwan. 
   
 Accomplishments & Awards
 ======
 * Outstanding Paper Presentation Award, International Conference on Forensic Psychology, Taiwan Forensic and Criminological Psychology Association (2026), for the oral presentation on distributional differences in sentencing under anchoring contexts
 * NSTC Graduate Student Travel Grant (National Science and Technology Council, Taiwan), for attending the 2026 Psychonomic Society Annual Meeting, San Diego, CA (2026)
 
-Teaching Assistant
-======
-* 09/2026-Current      Cognitive Psychology
-* 09/2026-Current      Psychological and Educational Statistics 
-* 09/2025-Current      Abnormal Psychology 
-* 03/2024-12/2026      Exploring Minds and Behaviors: Contemporary Psychology 
-  
-Manuscript in Preparation
-======
-* Chen, K.-Y., & Chao, H.-F. (2026). Context-dependent influences on lay sentencing: From individual judgments to simulated collective decisions. Manuscript in preparation. (Brief report)
-* Chen, K.-Y., & Chao, H.-F. (2026). Context and Individual Differences in Lay Sentencing: Effects of Anchoring, Ambiguity, and Time Pressure.
+
