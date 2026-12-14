@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>夜班偵探事務所｜三嫌疑人證據更新 Demo</title>
+<meta name="claude:search" content="繁體中文的互動式偵探推理研究 demo，開場有推門特效與「真相只有一個」標語。參與者扮演偵探，面對三位嫌疑人，先看三項固定證據，再自由搜尋最多八輪，自行選擇要查看支持或不支持哪一位嫌疑人的證據，每次查看後回答有罪信念、證據指向強度、量刑與信心，並記錄選擇順序與反應時間，最後可複製 CSV。類似心理學信念更新實驗或推理遊戲。">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;800&family=Noto+Sans+TC:wght@400;500&display=swap">
+<style>
+:root{--bg:#e9edf4;--card:#fff;--ink:#16213a;--mut:#5d6882;--acc:#1f3a6e;--hi:#c98a00;--ln:#c9d1e0;--red:#b23a3a;color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1526;--card:#18223a;--ink:#e8ecf5;--mut:#9aa6c2;--acc:#8fb0ff;--hi:#f0b429;--ln:#2c3a5c;--red:#e57373}}
+:root[data-theme="dark"]{--bg:#0e1526;--card:#18223a;--ink:#e8ecf5;--mut:#9aa6c2;--acc:#8fb0ff;--hi:#f0b429;--ln:#2c3a5c;--red:#e57373}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC",system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1,h2,h3{font-family:"Noto Serif TC",serif;line-height:1.35;margin:.4em 0}h1{font-size:30px;font-weight:800}h3{font-size:18px}
+.hd{display:flex;justify-content:space-between;color:var(--mut);font-size:14px;border-bottom:2px solid var(--hi);padding-bottom:6px;margin-bottom:16px}
+.ev{background:var(--card);border-left:5px solid var(--hi);padding:14px 16px;border-radius:4px;margin:12px 0}.ev small{color:var(--mut);display:block}.ev p{margin:6px 0 0}
+.su{display:grid;gap:8px;margin:12px 0}.su div{background:var(--card);border:1px solid var(--ln);padding:10px 14px;border-radius:4px}.su b{font-family:"Noto Serif TC",serif}
+.q{margin:14px 0}.q label{display:flex;justify-content:space-between;gap:12px;font-weight:500}.q b{color:var(--acc);min-width:64px;text-align:right}
+.sec{margin-top:26px;padding-top:6px;border-top:1px solid var(--ln)}.sec h3{margin-bottom:0}.sec p{margin:2px 0 0;color:var(--mut);font-size:14px}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+input[type=range]{width:100%;accent-color:var(--acc);height:32px}
+input[type=text]{width:100%;padding:10px;border:1px solid var(--ln);border-radius:4px;background:var(--card);color:var(--ink);font:inherit}
+button{font:inherit;cursor:pointer;border:0;border-radius:4px;padding:12px 18px;background:var(--acc);color:var(--bg);font-weight:500}
+button:disabled{opacity:.35;cursor:not-allowed}button:focus-visible,input:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 14px}.row h4{grid-column:1/-1;margin:8px 0 0;font-family:"Noto Serif TC",serif}
+.card{background:var(--card);color:var(--ink);border:1px solid var(--ln);border-top:4px solid var(--hi);padding:12px 8px;line-height:1.4}
+.stop{width:100%;background:var(--red);color:#fff}
+textarea{width:100%;height:200px;font:12px/1.4 monospace;background:var(--card);color:var(--ink);border:1px solid var(--ln)}
+details{margin-top:32px;color:var(--mut);font-size:13px}pre{white-space:pre-wrap;word-break:break-all}
+#door{position:fixed;inset:0;z-index:50;display:flex}
+#door i{flex:1;background:#070a12;box-shadow:inset 0 0 60px #000;transition:transform 1.6s cubic-bezier(.75,0,.2,1)}
+#door i:first-child{border-right:2px solid #c98a00}#door i:last-child{border-left:2px solid #c98a00}
+#door.open i:first-child{transform:translateX(-101%)}#door.open i:last-child{transform:translateX(101%)}
+#cap{position:fixed;inset:0;z-index:51;display:grid;place-content:center;justify-items:center;gap:18px;text-align:center;color:#f3e9d2;transition:opacity .7s;padding:24px}
+#cap p{margin:0;letter-spacing:.3em;font-size:14px;animation:fi 1.4s both}
+#cap .t{font:800 clamp(34px,10vw,60px)/1.3 "Noto Serif TC",serif;background:linear-gradient(100deg,#f3e9d2 42%,#fff 50%,#f3e9d2 58%) 160% 0/260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fi 1.6s .5s both,gl 2.2s 1.6s ease-out forwards}
+#cap button{background:#c98a00;color:#070a12;animation:fi 1s 2s both}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}}@keyframes gl{to{background-position:-60% 0}}
+@media (prefers-reduced-motion:reduce){#door i{transition:none}#cap p,#cap .t,#cap button{animation:none}}
+</style></head><body><main id="app"></main>
+<div id="door"><i></i><i></i></div>
+<div id="cap"><p>夜班偵探事務所</p><div class="t">真相，只有一個。</div><button id="enter">推開事務所的門</button></div>
+<script>
+const BREAK_AFTER=1; // 正式版：10
+const MAXF=8;        // 自由搜尋最多輪數
+const COLS=['pid','ts','case_id','case_pos','lean','event','phase','round','evid_id','target','valence','strength','reused','n_options','choice_rank','p_A','p_B','p_C','sr_A','sr_B','sr_C','sent_target','sentence','confidence','rt_first_ms','rt_submit_ms'];
+// su：[A 起初最可疑者, B, C]。fx：前三輪固定證據 [對象,方向,強度,內容]。pl：自由搜尋題庫，每一格（嫌疑人×支持/不支持）各一池，[強度,內容]；強度 S/W 只記錄、不給參與者看
+const CASES=[
+{id:'C1',lean:'guilt',title:'美術館失竊案',
+sum:'市立小型美術館一幅油畫於週五夜間失竊，警報系統在 23:40 被人為關閉。警方列出三位當晚有機會接近現場的人。',
+su:['陳先生（夜班保全）：當晚值班，熟悉警報系統，近期常抱怨薪水太低。','林小姐（策展助理）：當晚加班整理展品，持有部分展間鑰匙。','黃先生（修復師）：白天曾檢查該畫作，當晚已下班回家。'],
+fx:[['A','+','S','23:35 的監視器畫面拍到陳先生出現在警報控制室門口。'],['B','+','S','清潔人員表示，林小姐當晚曾獨自進入失竊的展間。'],['A','-','S','陳先生的巡邏打卡紀錄顯示，23:30 與 00:15 他都準時在 A 區打卡。']],
+pl:{'A+':[['S','失竊展間門把上驗出陳先生的新鮮指紋，但該展間不在他的巡邏路線內。'],['W','一名同事表示，曾聽陳先生說過「這裡的畫又沒人在乎」。'],['W','陳先生近三個月的信用卡欠款增加。']],
+'A-':[['S','便利商店監視器拍到，23:25 至 00:10 陳先生都在 8 公里外的店內買宵夜。'],['W','警方搜索陳先生住處，未發現畫作。'],['W','主管表示陳先生任職五年，從未出過差錯。']],
+'B+':[['S','關閉警報用的主管級密碼，23:40 使用的是林小姐的帳號。'],['W','林小姐上週曾向朋友打聽這幅畫的拍賣行情。'],['W','林小姐離館的時間比登記的下班時間晚了一小時。']],
+'B-':[['W','林小姐任職三年，沒有任何違反館內規定的紀錄。'],['W','同事表示，林小姐的帳號密碼常被同事共用。'],['W','林小姐當晚的加班單有主管簽核，內容為整理新展品。']],
+'C+':[['W','黃先生的車牌於 23:30 出現在美術館附近路口，他說是去買咖啡。'],['W','黃先生是最後一位檢查畫作的人，清楚畫作的保管方式。'],['W','黃先生曾與前雇主有過債務糾紛。']],
+'C-':[['S','黃先生的手機定位與家中智慧門鎖紀錄顯示，他 22:00 後一直在家。'],['W','警方搜索黃先生的工作室，未發現畫作。'],['W','黃先生是美術館合作多年的修復師，口碑良好。']]}},
+{id:'C2',lean:'innocence',title:'老咖啡店火災案',
+sum:'一間經營二十年的咖啡店於深夜起火。消防初步紀錄顯示起火點靠近老舊配電箱，警方列出三位有可能涉案的人。',
+su:['李先生（店老闆）：能領取火險保險金，但他表示起火當晚人在醫院探病。','吳先生（前員工）：三個月前離職，與老闆有過爭執。','周小姐（房東）：店面租約即將到期，曾提過想收回店面。'],
+fx:[['A','+','S','起火前一週，店內監視器被李先生拆除，他說「壞掉了」，但廠商表示設備運作正常。'],['B','+','S','消防人員在店後門發現被撬開的痕跡。'],['A','-','S','消防鑑定指出配電箱老化短路，現場未檢出助燃劑。']],
+pl:{'A+':[['S','起火前兩週，李先生將火險保額提高為原本的三倍，且沒有告知家人。'],['W','一名鄰居表示，起火前一週曾看到李先生在巷口徘徊抽菸。'],['W','店面近半年營收下滑，租金已拖欠一個月。']],
+'A-':[['S','護理師與訪客登記顯示，李先生起火當晚 20:30 至 00:00 都在病房。'],['W','店員表示李先生很珍惜這間店，常說要傳給女兒。'],['W','李先生的女兒表示，父親前幾天還在規劃店面整修。']],
+'B+':[['S','後巷監視器拍到 22:50 一名穿著吳先生外套的人從後門進入店內。'],['W','吳先生離職時曾對同事說「總有一天讓他好看」。'],['W','吳先生離職後，仍保有店後門的備用鑰匙。']],
+'B-':[['W','吳先生離職後在別家店上班，同事說他很少再提起舊東家。'],['W','吳先生的朋友表示，起火當晚他在朋友聚餐中。'],['W','吳先生與幾位前同事仍保持良好往來。']],
+'C+':[['W','周小姐上個月曾詢問律師，能否在租約到期前提前收回店面。'],['W','周小姐持有店面的總鑰匙。'],['W','周小姐曾多次催促李先生盡早決定是否續約。']],
+'C-':[['S','登機紀錄顯示，周小姐起火當晚人在國外出差，隔天才返國。'],['W','周小姐名下另外兩間店面都正常出租，沒有財務壓力。'],['W','周小姐表示想收回店面是為了自己的家人開店。']]}}];
+const $=s=>document.querySelector(s),app=$('#app'),rows=[],R=['A','B','C'];
+const S={pid:'',order:[],ci:0,r:0,f:0,seen:[],last:null};
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const cur=()=>S.order[S.ci],nm=i=>cur().su[i].split('（')[0];
+const log=o=>rows.push({pid:S.pid,ts:new Date().toISOString(),case_id:cur()?.id,case_pos:S.ci+1,lean:cur()?.lean,...o});
+const meta=e=>e?{evid_id:e.id,target:e.tg,valence:e.v,strength:e.s,reused:e.re?1:0}:{};
+const csv=()=>[COLS.join(',')].concat(rows.map(r=>COLS.map(c=>{const v=r[c]??'';return /[",\n]/.test(v)?'"'+String(v).replace(/"/g,'""')+'"':v}).join(','))).join('\n');
+const head=()=>`<div class="hd"><span>夜班偵探事務所</span><span>案件 ${S.ci+1}/${S.order.length}${S.r?(S.f?'　自由搜尋 '+S.f+'/'+MAXF:'　固定證據 '+S.r+'/3'):''}</span></div>`;
+const show=h=>{app.innerHTML=h+`<details><summary>研究者視圖（已記錄 ${rows.length} 筆）</summary><pre>${rows.slice(-2).map(r=>JSON.stringify(r)).join('\n')||'尚無資料'}</pre></details>`;scrollTo(0,0)};
+const sl=(k,l,mn,mx,v,lo,hi)=>`<div class="q"><label><span id="l_${k}">${l}</span><b id="v_${k}">—</b></label><input type="range" id="${k}" min="${mn}" max="${mx}" value="${v}"><div class="ends"><span>${lo}</span><span>${hi}</span></div></div>`;
+$('#enter').onclick=()=>{$('#cap').style.opacity=0;$('#door').classList.add('open');setTimeout(()=>{$('#door').remove();$('#cap').remove()},1800)};
+function start(){show(`<h1>夜班偵探事務所</h1><p>你將扮演偵探，調查數件案件。每件案件有三位嫌疑人，其中只有一位是真兇。你會先讀卷宗，看幾項固定的證據，接著自行挑選想查看的證據，並隨時更新你的判斷。沒有標準答案，請依你的真實想法作答。</p><p>請先輸入參與者代號：</p><input type="text" id="pid" maxlength="20" autocomplete="off"><p><button id="go" disabled>開始</button></p>`);
+ $('#pid').oninput=e=>$('#go').disabled=!e.target.value.trim();
+ $('#go').onclick=()=>{S.pid=$('#pid').value.trim();S.order=shuffle(CASES);S.ci=0;caseIntro()}}
+function caseIntro(){const C=cur();S.r=0;S.f=0;S.seen=[];S.last={p:null,sn:10,cf:50};C.pos=shuffle([0,1,2]);
+ C.fe=shuffle(C.fx).map((a,k)=>({id:C.id+'F'+(k+1),tg:a[0],v:a[1],s:a[2],x:a[3]}));
+ show(head()+`<h2>${C.title}</h2><div class="ev"><small>案件卷宗</small><p>${C.sum}</p></div><div class="su">${C.pos.map(i=>`<div><b>${C.su[i].split('：')[0]}</b>　${C.su[i].split('：')[1]}</div>`).join('')}</div><button id="go">我讀完了</button>`);
+ $('#go').onclick=()=>rate(null,{event:'initial',phase:'initial',round:0})}
+function rate(ev,ctx){const C=cur(),L=S.last,tk=ev?{p:1,sn:1,cf:1}:{},ks=ev?['t0','t1','t2']:['p','sn','cf'];
+ show(head()+(ev?`<div class="ev"><small>${ctx.phase=='fixed'?'固定證據 '+ctx.round:'自由搜尋 '+(S.f+1)}</small><p>${ev.x}</p></div><h3>請根據這項證據，更新你的判斷</h3>`:`<h3>僅依卷宗摘要，請先寫下你目前的判斷</h3>`)
+ +`<div class="sec"><h3>1. 有罪信念</h3><p>每位嫌疑人是真兇的可能性（三者合計 100%）${ev?'。滑桿從你上一次的答案開始，請依這項證據調整':''}</p>`+C.pos.map((i,n)=>sl('p'+i,nm(i),0,100,L.p?L.p[i]:[34,33,33][n],'0%','100%')).join('')+`</div>`
+ +(ev?`<div class="sec"><h3>2. 證據指向強度</h3><p>這項證據對各嫌疑人是真兇的指向程度</p>`+C.pos.map(i=>sl('t'+i,nm(i),-5,5,0,'強烈不支持','強烈支持')).join('')+`</div>`:'')
+ +`<div class="sec"><h3>${ev?'3':'2'}. 量刑</h3>`+sl('sn','',0,20,L.sn,'0 年','20 年')+`<p>${ev?'滑桿從你上一次的答案開始':'起始位置為中間值'}</p></div>`
+ +`<div class="sec"><h3>${ev?'4':'3'}. 信心</h3>`+sl('cf','你對以上判斷的信心',0,100,L.cf,'毫無把握','完全確定')+`</div>`
+ +`<p style="color:var(--mut);font-size:14px">請拖曳滑桿作答；調整任一位嫌疑人的可能性，其他人會自動按比例調整。${ev?'證據指向強度每一位都要作答才能送出。':'每一題都作答後才能送出。'}</p><button id="go" disabled>送出</button>`);
+ const t0=performance.now();let first=null;const P=[0,1,2].map(i=>$('#p'+i)),top=()=>P.reduce((m,e,i)=>+e.value>+P[m].value?i:m,0);
+ const upd=()=>{P.forEach(e=>$('#v_'+e.id).textContent=e.value+'%');$('#v_sn').textContent=$('#sn').value+' 年';$('#v_cf').textContent=$('#cf').value+'%';$('#l_sn').textContent=`依你目前的判斷，最可能的是「${nm(top())}」，你認為對他合適的刑期`;if(ev)[0,1,2].forEach(i=>{if(tk['t'+i])$('#v_t'+i).textContent=($('#t'+i).value>0?'+':'')+$('#t'+i).value})};
+ const ok=k=>{first??=Math.round(performance.now()-t0);tk[k]=1;upd();$('#go').disabled=ks.some(x=>!tk[x])};
+ upd();
+ P.forEach((e,i)=>e.oninput=()=>{const o=P.filter((_,j)=>j!=i),rest=100-e.value,s=o.reduce((a,x)=>a+ +x.value,0);o.forEach(x=>x.value=s?Math.round(x.value*rest/s):Math.round(rest/2));const d=100-P.reduce((a,x)=>a+ +x.value,0),m=o[0].value>=o[1].value?o[0]:o[1];m.value=+m.value+d;ok('p')});
+ ['sn','cf','t0','t1','t2'].forEach(k=>{const el=$('#'+k);if(el)el.oninput=()=>ok(k)});
+ $('#go').onclick=()=>{const g=k=>ev?+$('#t'+k).value:'',pv=P.map(e=>+e.value);L.p=pv;L.sn=+$('#sn').value;L.cf=+$('#cf').value;
+  log({event:ctx.event,phase:ctx.phase,round:ctx.round,...meta(ev),n_options:ctx.n??'',choice_rank:ctx.rank??'',p_A:pv[0],p_B:pv[1],p_C:pv[2],sr_A:g(0),sr_B:g(1),sr_C:g(2),sent_target:R[top()],sentence:L.sn,confidence:L.cf,rt_first_ms:first,rt_submit_ms:Math.round(performance.now()-t0)});
+  S.r=ctx.round;if(ctx.phase=='chosen')S.f++;next()}}
+function next(){const C=cur();if(S.r<3&&!S.f)return rate(C.fe[S.r],{event:'evidence',phase:'fixed',round:S.r+1});if(S.f>=MAXF)return finish();choose()}
+function pick(i,v){const C=cur(),k=R[i]+v,all=C.pl[k].map((a,n)=>({id:C.id+k.replace('+','p').replace('-','m')+(n+1),tg:R[i],v,s:a[0],x:a[1]})),un=all.filter(e=>!S.seen.includes(e.id)),pool=un.length?un:all,e=pool[Math.random()*pool.length|0];e.re=!un.length;return e}
+function choose(){const C=cur(),list=C.pos.flatMap(i=>shuffle(['+','-']).map(v=>({i,v}))),t0=performance.now();
+ show(head()+`<h3>要繼續調查嗎？</h3><p>自由搜尋最多 ${MAXF} 輪，你已查看 ${S.f} 輪。請選擇你想查看哪一類證據，或直接結案。</p>`+C.pos.map(i=>`<div class="row"><h4>${nm(i)}</h4>${list.filter(x=>x.i==i).map(x=>`<button class="card" data-k="${list.indexOf(x)}">${x.v=='+'?'支持':'不支持'}<br>「${nm(i)}是真兇」</button>`).join('')}</div>`).join('')+`<button class="stop" id="stop">我已有結論，結案</button>`);
+ document.querySelectorAll('.card').forEach(b=>b.onclick=()=>{const x=list[+b.dataset.k],e=pick(x.i,x.v),rank=+b.dataset.k+1;S.seen.push(e.id);log({event:'choice',phase:'chosen',round:3+S.f+1,...meta(e),n_options:6,choice_rank:rank,rt_submit_ms:Math.round(performance.now()-t0)});rate(e,{event:'evidence',phase:'chosen',round:3+S.f+1,n:6,rank})});
+ $('#stop').onclick=()=>{log({event:'stop',phase:'chosen',round:3+S.f+1,n_options:6,rt_submit_ms:Math.round(performance.now()-t0)});finish()}}
+function finish(){S.ci++;if(S.ci>=S.order.length)return end();
+ if(S.ci==BREAK_AFTER){show(`<h1>休息一下</h1><p>你已完成 ${BREAK_AFTER} 件案件。請起身活動一下，準備好再繼續。</p><button id="go">繼續下一件案件</button>`);return $('#go').onclick=caseIntro}
+ caseIntro()}
+function end(){show(`<h1>調查結束</h1><p>感謝你的協助。以下是這次 demo 記錄的資料（共 ${rows.length} 筆，CSV 格式）。</p><textarea id="out" readonly>${csv()}</textarea><p><button id="cp">複製 CSV</button></p>`);
+ $('#cp').onclick=()=>{const t=$('#out');t.select();try{navigator.clipboard.writeText(t.value)}catch(e){}$('#cp').textContent='已複製（或請手動複製）'}}
+start();
+</script></body></html>
