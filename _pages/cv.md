@@ -20,19 +20,21 @@ redirect_from:
 National Tsing Hua University · Jun 2026 – Present  
 Supervisor: Professor Hsuan Fu Chao
 
-Ran behavioral experiment sessions.
+* Ran behavioral experiment sessions.
 
 ### Literature review on cognitive aging and substance use
 National Tsing Hua University · Dec 2025 – Present  
 Supervisor: Professor Kun-Hua Lee
 
-Searched, screened, and synthesized empirical studies on cognitive aging and substance-related cognitive impairments. Organized and cleaned datasets provided by the supervisor for analysis.
+* Searched, screened, and synthesized empirical studies on cognitive aging and substance-related cognitive impairments. 
+* Organized and cleaned datasets provided by the supervisor for analysis.
 
 ### The neural mechanism of social cognition in alexithymia: An fMRI longitudinal study
 National Tsing Hua University · Sep 2024 – Feb 2026  
 Supervisor: Professor Shu-Hui Lee
 
-Collected longitudinal behavioral and fMRI data from 200 participants. Preprocessed fMRI data, organized the dataset, screened participants for eligibility, and identified and formatted questionnaires for data collection.
+* Collected longitudinal behavioral and fMRI data from 200 participants. 
+* Preprocessed fMRI data, organized the dataset, screened participants for eligibility, and identified and formatted questionnaires for data collection.
 
 ## Skills
 * Data collection : PsychoPy, Qualtrics, lab.js
