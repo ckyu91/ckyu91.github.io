@@ -1,6 +1,6 @@
 ---
 layout: splash
-permalink: /
+permalink: /old/
 title: "Kuan Yu Chen"
 author_profile: false
 redirect_from:
