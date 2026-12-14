@@ -212,8 +212,8 @@ redirect_from:
           individual judgments to simulate how different group decision rules
           might affect collective sentencing outcomes.
         </p>
-        <a href="{{ '/files/psychonomic-2026-poster.pdf' | relative_url }}">
-          View Psychonomic Society poster (PDF)
+        <a href="{{ '/talks/' | relative_url }}#psychonomic-2026">
+          See the Psychonomic presentation
         </a>
       </article>
 
