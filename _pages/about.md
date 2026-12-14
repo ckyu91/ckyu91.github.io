@@ -7,7 +7,7 @@ redirect_from:
   - /about.html
 ---
 
-### Welcome!
+
 I am a master's student in Educational Psychology and Counseling (Psychology major) at National Tsing Hua University. I study how lay decision-makers reach judgments in legal contexts, from forming an initial impression and deciding what evidence to seek to revising their judgments when they encounter conflicting information.
 
 My master's thesis examines how sentencing anchors, ambiguity in case evidence, and time pressure affect sentencing decisions and confidence in simulated cases. I also use individual sentencing responses to simulate how different group decision rules might shape collective sentencing outcomes.
