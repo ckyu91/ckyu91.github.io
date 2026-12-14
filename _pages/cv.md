@@ -8,7 +8,7 @@ redirect_from:
 ---
 
 
-[[Download Full CV]((https://drive.google.com/file/d/153iHsc8KEoEERH2ksqkiExmtTn4-20qY/view?usp=sharing))]
+[[Download Full CV][(https://drive.google.com/file/d/153iHsc8KEoEERH2ksqkiExmtTn4-20qY/view?usp=sharing)]
 
 Education
 ======
