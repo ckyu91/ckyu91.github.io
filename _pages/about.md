@@ -16,4 +16,4 @@ My master's thesis examines how sentencing anchors, ambiguity in case evidence, 
 
 I am seeking PhD opportunities to study where bias enters the decision process: when people choose which evidence to sample, evaluate its credibility, or integrate it into an existing judgment. I am interested in using behavioral experiments, eye tracking, and computational modeling to distinguish among these stages. My research experience includes designing behavioral experiments and collecting fMRI data, and I have received hands-on EEG training.
 
-[Curriculum Vitae](/cv/) · [Talks and Presentations](/talks/)
+
