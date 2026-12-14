@@ -9,7 +9,7 @@ redirect_from:
 
 {% include base_path %}
 
-[Download Full CV](https://)
+[Download Full CV](files/_CV (1).pdf)
 
 Education
 ======
