@@ -7,9 +7,8 @@ redirect_from:
   - /resume
 ---
 
-{% include base_path %}
 
-[Download Full CV]{%files/_CV (1).pdf%}
+[Download Full CV][files/_CV (1).pdf]
 
 Education
 ======
