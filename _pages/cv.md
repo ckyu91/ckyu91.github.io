@@ -1,5 +1,5 @@
 ---
-layout: archive
+layout: research-page
 title: "CV"
 permalink: /cv/
 author_profile: true
