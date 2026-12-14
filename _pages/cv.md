@@ -8,7 +8,7 @@ redirect_from:
 ---
 
 
-[[Download Full CV](https://github.com/ckyu91/academicpages.github.io/blob/5b267ac66b32e7bc02487a32f92c7e15b94aab29/files/_CV%20(1).pdf)]
+[[Download Full CV]((https://drive.google.com/file/d/153iHsc8KEoEERH2ksqkiExmtTn4-20qY/view?usp=sharing))]
 
 Education
 ======
