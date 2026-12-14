@@ -18,12 +18,12 @@ Education
 
 Research Assistant
 ======
-* 2026/06-Current: Multi-stage attention experiments 
+* 2026/06-Present: Multi-stage attention experiments 
   * National Tsing Hua University
   * Duties included: Ran behavioral experiment sessions
   * Supervisor: Professor Hsuan Fu Chao
 
-* 2025/12-Current: Literature review on cognitive aging and substance
+* 2025/12-Present: Literature review on cognitive aging and substance
   * National Tsing Hua University
   * Duties included: 
   1. Searched, screened, and synthesized empirical literature on cognitive aging and substance-related cognitive impairments.
