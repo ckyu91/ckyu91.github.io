@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuan Yu Chen</title>
+<meta name="description" content="Research on judicial sentencing, evidence evaluation, and judgment under uncertainty.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Source+Sans+3:wght@400;500;600&family=Manrope:wght@600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF2F6;--ink:#16223A;--muted:#55627A;--panel:#fff;--line:#C9D4E0;--soft:#DCE5EE;--anchor:#D9482B;--you:#0B7F81;
+--d:'Inter Tight','Noto Sans TC',system-ui,sans-serif;--b:'Inter','Noto Sans TC',system-ui,sans-serif;--fs:17px;color-scheme:light}
+:root[data-font=editorial]{--d:'Source Serif 4','Noto Serif TC',Georgia,serif;--b:'Source Sans 3','Noto Sans TC',system-ui,sans-serif}
+:root[data-font=soft]{--d:'Manrope','Noto Sans TC',sans-serif;--b:'Noto Sans TC','Manrope',sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1726;--ink:#E7EDF6;--muted:#9AA8BF;--panel:#172238;--line:#2B3A57;--soft:#1E2D48;--anchor:#FF7A59;--you:#4CC9C0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1726;--ink:#E7EDF6;--muted:#9AA8BF;--panel:#172238;--line:#2B3A57;--soft:#1E2D48;--anchor:#FF7A59;--you:#4CC9C0;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--fs)/1.65 var(--b);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--you);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0;flex-wrap:wrap}
+nav .name{font:700 20px var(--d);text-decoration:none}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font:500 16px var(--d);flex-wrap:wrap}
+nav ul a{text-decoration:none;color:var(--muted);padding:4px 0;border-bottom:2px solid transparent}
+nav ul a:hover{color:var(--ink);border-color:var(--anchor)}
+#theme,#font{font:500 14px var(--d);background:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
+h1{font:700 clamp(36px,6.4vw,76px)/1.04 var(--d);letter-spacing:-.025em;margin:56px 0 24px;max-width:15em}
+h1 .w{display:inline-block;opacity:0;transform:translateY(.5em);animation:up .7s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.intro{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center;max-width:820px}
+.intro p{margin:0 0 12px;max-width:34em}
+.intro img{width:132px;height:132px;border-radius:50%;object-fit:cover;border:3px solid var(--panel)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.btn{font:500 16px var(--d);padding:11px 20px;border-radius:999px;border:1.5px solid var(--ink);text-decoration:none;background:none;color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
+.btn:hover,.btn.on{background:var(--ink);color:var(--bg)}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn.main:hover{background:var(--you);border-color:var(--you);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+section{padding:72px 0 0}
+h2{font:700 clamp(26px,3.6vw,38px)/1.15 var(--d);letter-spacing:-.015em;margin:0 0 10px}
+.lede{color:var(--muted);margin:0 0 28px;max-width:36em}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,4vw,36px)}
+.panel h3{font:700 22px var(--d);margin:0 0 6px}
+.panel .case{margin:0 0 22px;max-width:40em}
+.track{position:relative;height:76px;margin:26px 0 6px}
+.track::before{content:"";position:absolute;left:0;right:0;top:50%;height:6px;margin-top:-3px;background:var(--soft);border-radius:3px}
+.scale{display:flex;justify-content:space-between;font:500 14px var(--d);color:var(--muted)}
+input[type=range]{position:absolute;inset:0;width:100%;height:100%;margin:0;background:none;-webkit-appearance:none;appearance:none;cursor:grab;z-index:3}
+input[type=range]::-webkit-slider-runnable-track{background:none;height:76px}
+input[type=range]::-moz-range-track{background:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--you);border:4px solid var(--panel);box-shadow:0 0 0 2px var(--you);margin-top:27px}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--you);border:4px solid var(--panel);box-shadow:0 0 0 2px var(--you)}
+.tick{position:absolute;top:8px;bottom:8px;width:3px;margin-left:-1.5px;background:var(--anchor);border-radius:2px;animation:drop .8s .9s both cubic-bezier(.3,1.4,.5,1)}
+.tick span{position:absolute;top:-6px;left:50%;transform:translate(-50%,-100%);white-space:nowrap;font:500 14px var(--d);color:var(--anchor)}
+@keyframes drop{from{transform:translateY(-30px);opacity:0}}
+.ghost{position:absolute;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:2px dashed var(--you);opacity:0;transition:opacity .3s}
+.ghost.on{opacity:1}
+.trail{position:absolute;top:50%;height:6px;margin-top:-3px;background:var(--you);opacity:.35;border-radius:3px}
+.read{font:500 17px var(--d);min-height:1.6em;margin:8px 0 0}
+.note{color:var(--muted);font-size:16px;margin:8px 0 0;max-width:44em}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.evid{margin-top:18px;padding:14px 18px;border-left:4px solid var(--anchor);background:var(--soft);border-radius:0 12px 12px 0;display:none}
+.evid.on{display:block;animation:up .5s both}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:20px}
+.dots{position:relative;height:128px;margin:14px 0 4px}
+.dots::before{content:"";position:absolute;left:0;right:0;bottom:22px;height:2px;background:var(--soft)}
+.dot{position:absolute;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--muted);transform:scale(0);transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.dots.in .dot{transform:scale(1)}
+.res{position:absolute;bottom:14px;width:18px;height:18px;margin-left:-9px;border-radius:50%;border:3px solid var(--you);background:var(--panel);transition:left .8s cubic-bezier(.5,0,.2,1)}
+.res::after{content:"";position:absolute;left:50%;bottom:100%;height:70px;width:2px;margin-left:-1px;background:var(--you)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column}
+.card p{margin:0 0 14px}
+.card .btn{align-self:flex-start;margin-top:auto}
+.news{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.news li{display:grid;grid-template-columns:170px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.news time{font:500 15px var(--d);color:var(--muted)}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.links a{display:block;padding:20px;border-radius:16px;background:var(--panel);border:1px solid var(--line);text-decoration:none;font:700 19px var(--d);transition:transform .25s,border-color .25s}
+.links a small{display:block;font:400 15px var(--b);color:var(--muted);margin-top:4px}
+.links a:hover{transform:translateY(-3px);border-color:var(--you)}
+footer{margin-top:80px;padding:28px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:15px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:640px){.intro{grid-template-columns:1fr}.news li{grid-template-columns:1fr;gap:2px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}h1 .w{opacity:1;transform:none}.dot{transform:scale(1)}}
+nav{position:sticky;top:0;z-index:10;background:var(--bg)}
+section{scroll-margin-top:70px}
+.news strong{font-family:var(--d)}
+.news em{color:var(--muted);font-style:normal}
+.empty{color:var(--muted);padding:16px 0;margin:0}
+.navr{display:flex;gap:8px}
+.gh{font:700 19px var(--d);margin:30px 0 8px}
+.tx{margin:8px 0 0;max-width:44em}
+.lk{display:flex;gap:16px;margin-top:8px;flex-wrap:wrap}
+.lk a{font:500 15px var(--d);color:var(--you)}
+.news .bl{margin:8px 0 0;padding-left:18px}
+.news .bl li{display:list-item;border:0;padding:0;margin:3px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+ <a class="name" href="#top">Kuan Yu Chen</a>
+ <ul>
+  <li><a href="#research">Research</a></li>
+  <li><a href="#publications">Publications</a></li>
+  <li><a href="#talks">Talks</a></li>
+  <li><a href="#teaching">Teaching</a></li>
+  <li><a href="#cv">CV</a></li>
+ </ul>
+ <div class="navr"><button id="font" type="button" aria-label="Change typeface">Aa</button><button id="theme" type="button" aria-label="Switch light or dark theme">Light / dark</button></div>
+</nav>
+
+<header id="top">
+ <h1 id="h1">How do people make and revise judgments when the evidence is uncertain?</h1>
+ <div class="intro">
+  <div>
+   <p>I'm a master's student in Educational Psychology and Counseling (Psychology major) at National Tsing Hua University. I study judgment and decision-making in legal contexts, especially sentencing and how people respond to evidence that challenges their first view.</p>
+   <div class="btns">
+    <a class="btn main" href="#try">Try a judgment</a>
+    <a class="btn" href="#cv">View CV</a>
+    <a class="btn" href="#talks">Talks and presentations</a>
+   </div>
+  </div>
+  <img src="https://ckyu91.github.io/images/DSC01156%203.JPEG" alt="Portrait of Kuan Yu Chen" onerror="this.style.display='none'">
+ </div>
+</header>
+
+<section id="try">
+ <h2>Make a sentencing judgment</h2>
+ <p class="lede">A short exercise on the two things I study: how a first number pulls on you, and what happens when the evidence shifts.</p>
+ <div class="panel">
+  <h3>Burglary, first offense</h3>
+  <p class="case">A defendant has been convicted of burglary. The prosecutor requests <strong><span id="req">96</span> months</strong>. Drag the marker to the sentence you would give.</p>
+  <div class="track" id="t1">
+   <div class="tick" id="tick"><span>Requested</span></div>
+   <div class="trail" id="trail"></div>
+   <div class="ghost" id="ghost"></div>
+   <input type="range" id="r1" min="0" max="120" value="60" aria-label="Sentence in months">
+  </div>
+  <div class="scale"><span>0 months</span><span>60</span><span>120</span></div>
+  <p class="read" id="read1" aria-live="polite">Your sentence: 60 months</p>
+  <div class="evid" id="evid"><strong>New evidence.</strong> The key witness now says they are less sure of what they saw. Move the marker if your view changes, then record your revision.</div>
+  <div class="row">
+   <button class="btn main" id="lock" type="button">Lock in my sentence</button>
+   <button class="btn" id="reset" type="button" hidden>Try another case</button>
+  </div>
+  <p class="note" id="note1"></p>
+ </div>
+</section>
+
+<section id="research">
+ <h2>Current research</h2>
+ <p class="lede">Two projects, one question: how do individual judgments turn into decisions?</p>
+ <div class="grid">
+  <article class="card">
+   <h3 style="font:700 22px var(--d);margin:0 0 8px">What changes a sentencing decision?</h3>
+   <p>I examine how sentencing anchors, ambiguous case evidence, and time pressure shape sentences and confidence. I also use individual judgments to simulate how different group decision rules change collective outcomes.</p>
+   <div class="dots" id="dots" aria-hidden="true"><div class="res" id="res"></div></div>
+   <div class="scale"><span>0 months</span><span>60</span><span>120</span></div>
+   <p class="read" id="read2" aria-live="polite"></p>
+   <div class="row" id="rules" role="group" aria-label="Group decision rule">
+    <button class="btn on" data-r="mean" aria-pressed="true" type="button">Average</button>
+    <button class="btn" data-r="median" aria-pressed="false" type="button">Median</button>
+    <button class="btn" data-r="low" aria-pressed="false" type="button">Most lenient</button>
+    <button class="btn" data-r="high" aria-pressed="false" type="button">Most severe</button>
+   </div>
+   <p class="note">Twelve illustrative judgments, not study data. Same people, different rule, different sentence.</p>
+   <a class="btn" style="margin-top:18px" href="#talks">See the Psychonomic presentation</a>
+  </article>
+  <article class="card">
+   <h3 style="font:700 22px var(--d);margin:0 0 8px">When does conflicting evidence change someone's mind?</h3>
+   <p>In an ongoing project, I examine what evidence people choose to seek after forming an initial judgment, how they evaluate evidence that conflicts with it, and when they revise their beliefs.</p>
+   <a class="btn main" href="https://ckyu91.github.io/files/research-demo/index.html">Try the research demo (in Mandarin)</a>
+  </article>
+ </div>
+</section>
+
+<section id="publications"><h2>Publications</h2><div id="l-publications"></div></section>
+<section id="talks"><h2>Talks and presentations</h2><div id="l-talks"></div></section>
+<section id="teaching"><h2>Teaching</h2><div id="l-teaching"></div></section>
+<section id="cv"><h2>CV</h2><div class="btns" style="margin:0 0 18px"><a class="btn main" href="https://ckyu91.github.io/files/CV.pdf">Download CV (PDF)</a><a class="btn" href="mailto:tp6.ej04m391@gmail.com">Email</a></div><div id="l-cv"></div></section>
+
+<footer>
+ <span>&copy; 2026 Kuan Yu Chen</span>
+ <span><a href="https://github.com/ckyu91">GitHub</a> &nbsp; <a href="https://ckyu91.github.io/feed.xml">Feed</a></span>
+</footer>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),root=document.documentElement;
+$('#theme').onclick=()=>{const dark=(root.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark';root.dataset.theme=dark?'light':'dark'};
+/* headline: one staggered entrance */
+const h=$('#h1');h.setAttribute('aria-label',h.textContent);
+h.innerHTML=h.textContent.split(' ').map((w,i)=>`<span class="w" aria-hidden="true" style="animation-delay:${i*60}ms">${w}</span>`).join(' ');
+/* position helpers: thumb is 22px wide */
+const pos=v=>`calc(${v/120*100}% + ${(.5-v/120)*22}px)`;
+/* exercise */
+const r1=$('#r1'),ghost=$('#ghost'),trail=$('#trail'),evid=$('#evid'),lock=$('#lock'),reset=$('#reset');
+let A,stage;
+const drawTrail=()=>{if(stage<1)return trail.style.width='0';const a=+ghost.dataset.v,b=+r1.value;trail.style.left=pos(Math.min(a,b));trail.style.width=`calc(${Math.abs(a-b)/120*100}% - ${(Math.abs(a-b)/120)*22}px)`};
+function start(){A=Math.random()<.5?24:96;stage=0;$('#req').textContent=A;$('#tick').style.left=pos(A);
+ r1.value=60;ghost.classList.remove('on');evid.classList.remove('on');lock.hidden=false;lock.textContent='Lock in my sentence';reset.hidden=true;$('#note1').textContent='';$('#read1').textContent='Your sentence: 60 months';drawTrail()}
+r1.oninput=()=>{$('#read1').textContent=(stage?'Revised sentence: ':'Your sentence: ')+r1.value+' months';drawTrail()};
+lock.onclick=()=>{
+ if(stage===0){stage=1;const v=+r1.value;ghost.dataset.v=v;ghost.style.left=pos(v);ghost.classList.add('on');evid.classList.add('on');
+  $('#read1').textContent=`You chose ${v} months, ${Math.abs(v-A)} from the request.`;
+  $('#note1').textContent='In anchoring studies, judgments tend to drift toward a number people saw first, even an arbitrary one. This exercise is an illustration, not a measurement.';
+  lock.textContent='Record my revision'}
+ else{const a=+ghost.dataset.v,b=+r1.value,d=b-a;
+  $('#read1').textContent=d===0?`You held your view at ${b} months.`:`You moved from ${a} to ${b} months (${d>0?'+':''}${d}).`;
+  $('#note1').textContent=d===0?'Holding steady is a legitimate response when new evidence is weak. What I study is when and why people do move.':'Revision size and direction, and what evidence people look for before revising, are what my current project measures.';
+  lock.hidden=true;reset.hidden=false;r1.disabled=true}
+};
+reset.onclick=()=>{r1.disabled=false;start()};
+start();
+/* group rules */
+const J=[20,30,36,40,44,50,54,60,72,84,100,112],dots=$('#dots'),res=$('#res');
+J.forEach((v,i)=>{const d=document.createElement('div');d.className='dot';d.style.left=v/120*100+'%';d.style.bottom=(34+(i%3)*22)+'px';d.style.transitionDelay=i*45+'ms';dots.appendChild(d)});
+const rules={mean:a=>a.reduce((x,y)=>x+y)/a.length,median:a=>(a[5]+a[6])/2,low:a=>Math.min(...a),high:a=>Math.max(...a)};
+const names={mean:'average',median:'median',low:'most lenient juror',high:'most severe juror'};
+function setRule(k){const v=rules[k](J);res.style.left=v/120*100+'%';$('#read2').textContent=`Group sentence by ${names[k]}: ${Math.round(v)} months`;
+ document.querySelectorAll('#rules .btn').forEach(b=>{const on=b.dataset.r===k;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+$('#rules').onclick=e=>{const b=e.target.closest('[data-r]');if(b)setRule(b.dataset.r)};
+res.style.left='0%';
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){dots.classList.add('in');setTimeout(()=>setRule('mean'),700);o.disconnect()}}),{threshold:.5}).observe(dots);
+/* content: edit here */
+const SP='Chen, K.-Y., & Chao, H.-F.';
+const DATA={
+ publications:[{h:"Manuscripts in preparation",items:[
+  {when:"2026",title:"Context-dependent influences on lay sentencing: From individual judgments to simulated collective decisions",detail:"Chen, K.-Y., & Chao, H.-F. Brief report"},
+  {when:"2026",title:"Context and individual differences in lay sentencing: Effects of anchoring, ambiguity, and time pressure",detail:"Chen, K.-Y., & Chao, H.-F."}]}],
+ talks:[{items:[
+  {when:"Nov 2026",title:"The effects of ambiguity and anchoring on judicial sentencing",detail:[SP,"Poster presentation, 67th Annual Meeting of the Psychonomic Society","San Diego, CA, United States"],links:[{t:"View poster (PDF)",u:"https://ckyu91.github.io/files/psychonomic-2026-poster.pdf"}]},
+  {when:"Nov 2026",title:"Distributional differences in sentencing under anchoring contexts: From individual judgments to collective simulations",detail:[SP,"Oral presentation in Mandarin, International Conference on Forensic Psychology","Taiwan Forensic and Criminological Psychology Association, Chiayi, Taiwan"],text:"This study examined how harsh and lenient sentencing anchors shaped the distribution of sentences in a simulated lay-judge task. Sentences were more right-skewed under the lenient anchor, while the middle 50% of sentences were more spread out under the harsh anchor. The difference between conditions was largest at the median.",links:[{t:"View slides (PDF, in Mandarin)",u:"https://ckyu91.github.io/files/forensic-psychology-2026-slides.pdf"}]}]}],
+ teaching:[{h:"Teaching assistant",items:[
+  {when:"Sep 2026 – Present",title:"Cognitive Psychology"},
+  {when:"Sep 2026 – Present",title:"Psychological and Educational Statistics"},
+  {when:"Sep 2025 – Present",title:"Abnormal Psychology"},
+  {when:"Mar 2024 – Dec 2025",title:"Exploring Minds and Behaviors: Contemporary Psychology"}]}],
+ cv:[{h:"Education",items:[
+  {when:"2025 – Present",title:"M.S. in Educational Psychology and Counseling",detail:"National Tsing Hua University"},
+  {when:"2025",title:"B.Ed. in Educational Psychology and Counseling",detail:"National Tsing Hua University"}]},
+ {h:"Research assistant",items:[
+  {when:"Jun 2026 – Present",title:"Multi-stage attention experiments",detail:["National Tsing Hua University","Supervisor: Professor Hsuan Fu Chao"],text:["Ran behavioral experiment sessions."]},
+  {when:"Dec 2025 – Present",title:"Literature review on cognitive aging and substance use",detail:["National Tsing Hua University","Supervisor: Professor Kun-Hua Lee"],text:["Searched, screened, and synthesized empirical studies on cognitive aging and substance-related cognitive impairments.","Organized and cleaned datasets provided by the supervisor for analysis."]},
+  {when:"Sep 2024 – Feb 2026",title:"The neural mechanism of social cognition in alexithymia: An fMRI longitudinal study",detail:["National Tsing Hua University","Supervisor: Professor Shu-Hui Lee"],text:["Collected longitudinal behavioral and fMRI data from 200 participants.","Preprocessed fMRI data, organized the dataset, screened participants for eligibility, and identified and formatted questionnaires for data collection."]}]},
+ {h:"Skills",items:[
+  {when:"Data collection",title:"PsychoPy, Qualtrics, lab.js"},
+  {when:"Data analysis",title:"R, SPSS, JASP"},
+  {when:"Research methods",title:"Behavioral, fMRI (data collection and preprocessing), EEG (coursework and hands-on recording)"},
+  {when:"Language",title:"English (TOEIC 860)"}]},
+ {h:"Accomplishments and awards",items:[
+  {when:"2026",title:"Outstanding Paper Presentation Award",detail:["International Conference on Forensic Psychology, Taiwan Forensic and Criminological Psychology Association","For the oral presentation on distributional differences in sentencing under anchoring contexts"]},
+  {when:"2026",title:"NSTC Graduate Student Travel Grant",detail:["National Science and Technology Council, Taiwan","For attending the 2026 Psychonomic Society Annual Meeting, San Diego, CA"]}]}]
+};
+const li=x=>`<li><time>${x.when||''}</time><span><strong>${x.title}</strong>${x.detail?`<br><em>${[].concat(x.detail).join('<br>')}</em>`:''}${x.text?(Array.isArray(x.text)?`<ul class="bl">${x.text.map(t=>`<li>${t}</li>`).join('')}</ul>`:`<p class="tx">${x.text}</p>`):''}${x.links?`<span class="lk">${x.links.map(l=>`<a href="${l.u}">${l.t}</a>`).join('')}</span>`:''}</span></li>`;
+for(const k in DATA)$('#l-'+k).innerHTML=DATA[k].map(b=>`${b.h?`<h3 class="gh">${b.h}</h3>`:''}<ul class="news">${b.items.map(li).join('')}</ul>`).join('');
+/* typeface switcher */
+const fonts=['sans','editorial','soft'],fontNames={sans:'Clean sans',editorial:'Editorial',soft:'Soft sans'};
+let fi=0;try{fi=Math.max(0,fonts.indexOf(localStorage.getItem('font')))}catch(e){}
+function setFont(i){fi=i;root.dataset.font=fonts[i];$('#font').textContent='Aa '+fontNames[fonts[i]];try{localStorage.setItem('font',fonts[i])}catch(e){}}
+$('#font').onclick=()=>setFont((fi+1)%fonts.length);setFont(fi);
+</script>
+</body>
+</html>
