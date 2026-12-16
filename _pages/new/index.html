@@ -8,6 +8,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Source+Sans+3:wght@400;500;600&family=Manrope:wght@600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+.tag{font:500 14px var(--d);color:var(--you);margin:0 0 6px}
+.invite{font:500 18px var(--d);margin:0 0 24px}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:20px;align-items:start}
+.part{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:22px}
+.part h4{font:700 18px var(--d);margin:0 0 8px}
+.part .case{margin:0 0 6px}
+#try{scroll-margin-top:90px}
 <style>
 :root{--bg:#EEF2F6;--ink:#16223A;--muted:#55627A;--panel:#fff;--line:#C9D4E0;--soft:#DCE5EE;--anchor:#D9482B;--you:#0B7F81;
 --d:'Inter Tight','Noto Sans TC',system-ui,sans-serif;--b:'Inter','Noto Sans TC',system-ui,sans-serif;--fs:17px;color-scheme:light}
@@ -127,54 +134,61 @@ section{scroll-margin-top:70px}
  </div>
 </header>
 
-<section id="try">
- <h2>Make a sentencing judgment</h2>
- <p class="lede">A short exercise on the two things I study: how a first number pulls on you, and what happens when the evidence shifts.</p>
- <div class="panel">
-  <h3>Burglary, first offense</h3>
-  <p class="case">A defendant has been convicted of burglary. The prosecutor requests <strong><span id="req">96</span> months</strong>. Drag the marker to the sentence you would give.</p>
-  <div class="track" id="t1">
-   <div class="tick" id="tick"><span>Requested</span></div>
-   <div class="trail" id="trail"></div>
-   <div class="ghost" id="ghost"></div>
-   <input type="range" id="r1" min="0" max="120" value="60" aria-label="Sentence in months">
-  </div>
-  <div class="scale"><span>0 months</span><span>60</span><span>120</span></div>
-  <p class="read" id="read1" aria-live="polite">Your sentence: 60 months</p>
-  <div class="evid" id="evid"><strong>New evidence.</strong> The key witness now says they are less sure of what they saw. Move the marker if your view changes, then record your revision.</div>
-  <div class="row">
-   <button class="btn main" id="lock" type="button">Lock in my sentence</button>
-   <button class="btn" id="reset" type="button" hidden>Try another case</button>
-  </div>
-  <p class="note" id="note1"></p>
- </div>
-</section>
-
 <section id="research">
  <h2>Current research</h2>
  <p class="lede">Two projects, one question: how do individual judgments turn into decisions?</p>
- <div class="grid">
-  <article class="card">
-   <h3 style="font:700 22px var(--d);margin:0 0 8px">What changes a sentencing decision?</h3>
-   <p>I examine how sentencing anchors, ambiguous case evidence, and time pressure shape sentences and confidence. I also use individual judgments to simulate how different group decision rules change collective outcomes.</p>
-   <div class="dots" id="dots" aria-hidden="true"><div class="res" id="res"></div></div>
-   <div class="scale"><span>0 months</span><span>60</span><span>120</span></div>
-   <p class="read" id="read2" aria-live="polite"></p>
-   <div class="row" id="rules" role="group" aria-label="Group decision rule">
-    <button class="btn on" data-r="mean" aria-pressed="true" type="button">Average</button>
-    <button class="btn" data-r="median" aria-pressed="false" type="button">Median</button>
-    <button class="btn" data-r="low" aria-pressed="false" type="button">Most lenient</button>
-    <button class="btn" data-r="high" aria-pressed="false" type="button">Most severe</button>
+
+ <article class="panel">
+  <p class="tag">Research 1 · Master's thesis</p>
+  <h3>What changes a sentencing decision?</h3>
+  <p>This is the topic of my master's thesis. I examine how sentencing anchors, ambiguous case evidence, and time pressure shape sentences and confidence. I also use individual judgments to simulate how different group decision rules change collective outcomes.</p>
+  <p class="invite">Come and try it yourself: make a sentencing judgment, then see how different group rules change the outcome.</p>
+
+  <div class="parts">
+   <div class="part" id="try">
+    <h4>Part 1 · Anchoring: how a first number pulls on you</h4>
+    <p class="case">A defendant has been convicted of burglary. The prosecutor requests <strong><span id="req">96</span> months</strong>. Drag the marker to the sentence you would give.</p>
+    <div class="track" id="t1">
+     <div class="tick" id="tick"><span>Requested</span></div>
+     <div class="trail" id="trail"></div>
+     <div class="ghost" id="ghost"></div>
+     <input type="range" id="r1" min="0" max="120" value="60" aria-label="Sentence in months">
+    </div>
+    <div class="scale"><span>0 months</span><span>60</span><span>120</span></div>
+    <p class="read" id="read1" aria-live="polite">Your sentence: 60 months</p>
+    <div class="evid" id="evid"><strong>New evidence.</strong> The key witness now says they are less sure of what they saw. Move the marker if your view changes, then record your revision.</div>
+    <div class="row">
+     <button class="btn main" id="lock" type="button">Lock in my sentence</button>
+     <button class="btn" id="reset" type="button" hidden>Try another case</button>
+    </div>
+    <p class="note" id="note1"></p>
    </div>
-   <p class="note">Twelve illustrative judgments, not study data. Same people, different rule, different sentence.</p>
-   <a class="btn" style="margin-top:18px" href="#talks">See my 2026 Psychonomic presentation</a>
-  </article>
-  <article class="card">
-   <h3 style="font:700 22px var(--d);margin:0 0 8px">When does conflicting evidence change someone's mind?</h3>
-   <p>In an ongoing project, I examine what evidence people choose to seek after forming an initial judgment, how they evaluate evidence that conflicts with it, and when they revise their beliefs.</p>
-   <a class="btn main" href="https://ckyu91.github.io/files/research-demo/index.html">Try the research demo (in Mandarin)</a>
-  </article>
- </div>
+
+   <div class="part">
+    <h4>Part 2 · Group decision rules: same people, different rule</h4>
+    <p class="case">Twelve people each give a sentence. Choose a rule to see how the group's sentence changes.</p>
+    <div class="dots" id="dots" aria-hidden="true"><div class="res" id="res"></div></div>
+    <div class="scale"><span>0 months</span><span>60</span><span>120</span></div>
+    <p class="read" id="read2" aria-live="polite"></p>
+    <div class="row" id="rules" role="group" aria-label="Group decision rule">
+     <button class="btn on" data-r="mean" aria-pressed="true" type="button">Average</button>
+     <button class="btn" data-r="median" aria-pressed="false" type="button">Median</button>
+     <button class="btn" data-r="low" aria-pressed="false" type="button">Most lenient</button>
+     <button class="btn" data-r="high" aria-pressed="false" type="button">Most severe</button>
+    </div>
+    <p class="note">Twelve illustrative judgments, not study data.</p>
+   </div>
+  </div>
+
+  <a class="btn" style="margin-top:24px" href="#talks">See my 2026 Psychonomic presentation</a>
+ </article>
+
+ <article class="card" style="margin-top:20px">
+  <p class="tag">Research 2 · Ongoing project</p>
+  <h3 style="font:700 22px var(--d);margin:0 0 8px">When does conflicting evidence change someone's mind?</h3>
+  <p>In an ongoing project, I examine what evidence people choose to seek after forming an initial judgment, how they evaluate evidence that conflicts with it, and when they revise their beliefs.</p>
+  <a class="btn main" href="https://ckyu91.github.io/files/research-demo/index.html">Try the research demo (in Mandarin)</a>
+ </article>
 </section>
 
 <section id="publications"><h2>Publications</h2><div id="l-publications"></div></section>
@@ -243,8 +257,8 @@ const DATA={
   {when:"2025 – Present",title:"M.S. in Educational Psychology and Counseling",detail:"National Tsing Hua University"},
   {when:"2025",title:"B.Ed. in Educational Psychology and Counseling",detail:"National Tsing Hua University"}]},
  {h:"Research assistant",items:[
-  {when:"Jun 2026 – Present",title:"Multi-stage attention experiments",detail:["National Tsing Hua University","Supervisor: Professor Hsuan Fu Chao"],text:["Ran behavioral experiment sessions."]},
-  {when:"Dec 2025 – Present",title:"Literature review on cognitive aging and substance use",detail:["National Tsing Hua University","Supervisor: Professor Kun-Hua Lee"],text:["Searched, screened, and synthesized empirical studies on cognitive aging and substance-related cognitive impairments.","Organized and cleaned datasets provided by the supervisor for analysis."]},
+  {when:"Jun 2026 – Present",title:"Multi-stage attention experiments",detail:["National Tsing Hua University","Supervisor: Professor Hsuan-Fu Chao"],text:["Run behavioral experiment sessions."]},
+  {when:"Dec 2025 – Present",title:"Literature review on cognitive aging and substance use",detail:["National Tsing Hua University","Supervisor: Professor Kun-Hua Lee"],text:["Search, screen, and synthesize empirical studies on cognitive aging and substance-related cognitive impairments.","Organize and clean datasets provided by the supervisor for analysis."]},
   {when:"Sep 2024 – Feb 2026",title:"The neural mechanism of social cognition in alexithymia: An fMRI longitudinal study",detail:["National Tsing Hua University","Supervisor: Professor Shu-Hui Lee"],text:["Collected longitudinal behavioral and fMRI data from 200 participants.","Preprocessed fMRI data, organized the dataset, screened participants for eligibility, and identified and formatted questionnaires for data collection."]}]},
  {h:"Skills",items:[
   {when:"Data collection",title:"PsychoPy, Qualtrics, lab.js"},
