@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kuan Yu Chen</title>
+<meta name="claude:search" content="A personal academic homepage for a psychology master's student studying judgment under uncertainty, especially lay sentencing. Includes an interactive sentencing exercise, a group decision-rule simulation, publications, talks, teaching and a CV. Clean sans-serif layout with light and dark themes. Similar to an academic portfolio or personal research website.">
 <meta name="description" content="Research on judicial sentencing, evidence evaluation, and judgment under uncertainty.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -103,6 +104,14 @@ section{scroll-margin-top:70px}
 .part h4{font:700 18px var(--d);margin:0 0 8px}
 .part .case{margin:0 0 6px}
 #try{scroll-margin-top:90px}
+.tp{display:flex;gap:8px;align-items:center;font:500 15px var(--d);margin:4px 0 12px;cursor:pointer}
+.tp input{width:18px;height:18px;accent-color:var(--you)}
+.timer{height:6px;border-radius:3px;background:var(--soft);margin:0 0 14px;overflow:hidden}
+.timer i{display:block;height:100%;width:100%;background:var(--anchor)}
+.ev{margin:0 0 10px}
+.conf .btn{min-width:44px;padding:10px 0;text-align:center}
+.cond{font:500 14px var(--d);color:var(--muted);margin:6px 0 0}
+#tick{animation-delay:.1s}
 </style>
 </head>
 <body>
@@ -146,22 +155,45 @@ section{scroll-margin-top:70px}
 
   <div class="parts">
    <div class="part" id="try">
-    <h4>Part 1 · Anchoring: how a first number pulls on you</h4>
-    <p class="case">A defendant has been convicted of burglary. The prosecutor requests <strong><span id="req">96</span> months</strong>. Drag the marker to the sentence you would give.</p>
-    <div class="track" id="t1">
-     <div class="tick" id="tick"><span>Requested</span></div>
-     <div class="trail" id="trail"></div>
-     <div class="ghost" id="ghost"></div>
-     <input type="range" id="r1" min="0" max="120" value="60" aria-label="Sentence in months">
+    <h4>Part 1 · Make a sentencing judgment</h4>
+    <p class="case">Read a short case, give a sentence, then rate your confidence.</p>
+    <label class="tp"><input type="checkbox" id="tp"> Add time pressure</label>
+    <div class="timer" id="timer" hidden><i id="bar"></i></div>
+
+    <div id="s-read">
+     <p class="ev" id="casetxt"></p>
+     <p class="ev"><strong>Evidence.</strong> <span id="evtxt"></span></p>
+     <p class="ev"><strong>The prosecutor requests <span id="req"></span> months.</strong></p>
+     <button class="btn main" id="go1" type="button">Continue to sentencing</button>
     </div>
-    <div class="scale"><span>0 months</span><span>60</span><span>120</span></div>
-    <p class="read" id="read1" aria-live="polite">Your sentence: 60 months</p>
-    <div class="evid" id="evid"><strong>New evidence.</strong> The key witness now says they are less sure of what they saw. Move the marker if your view changes, then record your revision.</div>
-    <div class="row">
-     <button class="btn main" id="lock" type="button">Lock in my sentence</button>
-     <button class="btn" id="reset" type="button" hidden>Try another case</button>
+
+    <div id="t1w" hidden>
+     <p class="ev" id="sentprompt">Drag the marker to the sentence you would give.</p>
+     <div class="track" id="t1">
+      <div class="tick" id="tick" hidden><span>Requested</span></div>
+      <div class="trail" id="trail"></div>
+      <input type="range" id="r1" min="0" max="120" value="60" aria-label="Sentence in months">
+     </div>
+     <div class="scale"><span>0 months</span><span>60</span><span>120</span></div>
+     <p class="read" id="read1" aria-live="polite">Your sentence: 60 months</p>
     </div>
-    <p class="note" id="note1"></p>
+
+    <div id="s-sent" hidden>
+     <div class="row"><button class="btn main" id="go2" type="button">Lock in my sentence</button></div>
+    </div>
+
+    <div id="s-conf" hidden>
+     <p class="ev" style="margin-top:14px"><strong>How confident are you in this sentence?</strong></p>
+     <div class="row conf" id="conf"></div>
+     <div class="scale" style="margin-top:6px"><span>Not at all</span><span>Very confident</span></div>
+    </div>
+
+    <div id="s-done" hidden>
+     <p class="read" id="sum" aria-live="polite"></p>
+     <p class="cond" id="cond"></p>
+     <p class="note" id="note1"></p>
+     <div class="row"><button class="btn" id="reset" type="button">Try another condition</button></div>
+    </div>
    </div>
 
    <div class="part">
@@ -210,25 +242,39 @@ const h=$('#h1');h.setAttribute('aria-label',h.textContent);
 h.innerHTML=h.textContent.split(' ').map((w,i)=>`<span class="w" aria-hidden="true" style="animation-delay:${i*60}ms">${w}</span>`).join(' ');
 /* position helpers: thumb is 22px wide */
 const pos=v=>`calc(${v/120*100}% + ${(.5-v/120)*22}px)`;
-/* exercise */
-const r1=$('#r1'),ghost=$('#ghost'),trail=$('#trail'),evid=$('#evid'),lock=$('#lock'),reset=$('#reset');
-let A,stage;
-const drawTrail=()=>{if(stage<1)return trail.style.width='0';const a=+ghost.dataset.v,b=+r1.value;trail.style.left=pos(Math.min(a,b));trail.style.width=`calc(${Math.abs(a-b)/120*100}% - ${(Math.abs(a-b)/120)*22}px)`};
-function start(){A=Math.random()<.5?24:96;stage=0;$('#req').textContent=A;$('#tick').style.left=pos(A);
- r1.value=60;ghost.classList.remove('on');evid.classList.remove('on');lock.hidden=false;lock.textContent='Lock in my sentence';reset.hidden=true;$('#note1').textContent='';$('#read1').textContent='Your sentence: 60 months';drawTrail()}
-r1.oninput=()=>{$('#read1').textContent=(stage?'Revised sentence: ':'Your sentence: ')+r1.value+' months';drawTrail()};
-lock.onclick=()=>{
- if(stage===0){stage=1;const v=+r1.value;ghost.dataset.v=v;ghost.style.left=pos(v);ghost.classList.add('on');evid.classList.add('on');
-  $('#read1').textContent=`You chose ${v} months, ${Math.abs(v-A)} from the request.`;
-  $('#note1').textContent='In anchoring studies, judgments tend to drift toward a number people saw first, even an arbitrary one. This exercise is an illustration, not a measurement.';
-  lock.textContent='Record my revision'}
- else{const a=+ghost.dataset.v,b=+r1.value,d=b-a;
-  $('#read1').textContent=d===0?`You held your view at ${b} months.`:`You moved from ${a} to ${b} months (${d>0?'+':''}${d}).`;
-  $('#note1').textContent=d===0?'Holding steady is a legitimate response when new evidence is weak. What I study is when and why people do move.':'Revision size and direction, and what evidence people look for before revising, are what my current project measures.';
-  lock.hidden=true;reset.hidden=false;r1.disabled=true}
+/* exercise: case -> sentence -> confidence */
+const CFG={
+ caseText:"A defendant has been convicted of burglary of a home.",
+ evidence:{
+  clear:"Security footage clearly shows the defendant entering the home, and the stolen items were found in the defendant's possession.",
+  ambiguous:"A neighbor saw someone near the home that night, but it was dark and the description was vague. The defendant's fingerprints were found at the door, but the defendant had visited the home before."},
+ anchor:{low:24,high:96},
+ seconds:{read:20,sentence:15}
 };
-reset.onclick=()=>{r1.disabled=false;start()};
-start();
+const r1=$('#r1'),trail=$('#trail'),tick=$('#tick'),tp=$('#tp');
+let A,cond,tm;
+const stages=['read','sent','conf','done'];
+function show(n){stages.forEach(k=>$('#s-'+k).hidden=k!==n);$('#t1w').hidden=n==='read';$('#sentprompt').hidden=n!=='sent'}
+function stopTimer(){clearInterval(tm);$('#timer').hidden=true}
+function timer(sec,done){stopTimer();if(!tp.checked)return;const box=$('#timer'),bar=$('#bar'),t0=Date.now();box.hidden=false;bar.style.width='100%';
+ tm=setInterval(()=>{const f=1-(Date.now()-t0)/(sec*1000);if(f<=0){stopTimer();done()}else bar.style.width=f*100+'%'},100)}
+function start(){stopTimer();
+ cond={a:Math.random()<.5?'low':'high',e:Math.random()<.5?'clear':'ambiguous'};A=CFG.anchor[cond.a];
+ $('#casetxt').textContent=CFG.caseText;$('#evtxt').textContent=CFG.evidence[cond.e];$('#req').textContent=A;
+ r1.disabled=false;r1.value=60;$('#read1').textContent='Your sentence: 60 months';tick.hidden=true;trail.style.width='0';
+ show('read');timer(CFG.seconds.read,toSentence)}
+function toSentence(){stopTimer();show('sent');timer(CFG.seconds.sentence,lockIn)}
+function lockIn(){stopTimer();r1.disabled=true;show('conf')}
+function finish(c){const v=+r1.value,d=Math.abs(v-A);
+ tick.style.left=pos(A);tick.hidden=false;trail.style.left=pos(Math.min(v,A));trail.style.width=`calc(${d/120*100}% - ${d/120*22}px)`;
+ $('#sum').textContent=`You chose ${v} months, ${d} from the request. Confidence: ${c} of 7.`;
+ $('#cond').textContent=`Your condition: ${cond.a} anchor, ${cond.e} evidence, time pressure ${tp.checked?'on':'off'}.`;
+ $('#note1').textContent='In anchoring studies, judgments tend to drift toward a number seen first. This is an illustration with example materials, not study data and not a measure of your judgment. In my study, time pressure limits reading and sentencing time separately.';
+ show('done')}
+r1.oninput=()=>{$('#read1').textContent='Your sentence: '+r1.value+' months'};
+$('#go1').onclick=toSentence;$('#go2').onclick=lockIn;
+const conf=$('#conf');for(let i=1;i<=7;i++){const b=document.createElement('button');b.className='btn';b.type='button';b.textContent=i;b.onclick=()=>finish(i);conf.appendChild(b)}
+$('#reset').onclick=start;tp.onchange=start;start();
 /* group rules */
 const J=[20,30,36,40,44,50,54,60,72,84,100,112],dots=$('#dots'),res=$('#res');
 J.forEach((v,i)=>{const d=document.createElement('div');d.className='dot';d.style.left=v/120*100+'%';d.style.bottom=(34+(i%3)*22)+'px';d.style.transitionDelay=i*45+'ms';dots.appendChild(d)});
